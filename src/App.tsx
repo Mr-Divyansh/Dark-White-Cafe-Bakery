@@ -76,7 +76,7 @@ export function App() {
   const handleClear = () => setQuantities({});
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5EFE6] text-[#14110F]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F1] text-[#1B1410] overflow-x-clip">
       <Navbar orderCount={orderCount} onOpenOrder={() => setOrderOpen(true)} />
 
       <main className="flex-1">
@@ -106,14 +106,14 @@ export function App() {
 
       <Footer />
 
-      {/* Compact floating WhatsApp order button */}
+      {/* Refined floating WhatsApp trigger positioned cleanly on all viewports */}
       <button
         type="button"
         onClick={() => setOrderOpen(true)}
         aria-label={`Open WhatsApp order${orderCount > 0 ? `, ${orderCount} items` : ''}`}
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 h-12 px-4 bg-[#1E6B45] text-white shadow-lg hover:bg-[#195A3A] transition-transform duration-150 hover:scale-[1.03] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14110F] focus-visible:ring-offset-2"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 inline-flex items-center gap-2 min-h-[48px] px-4 bg-[#2F3E32] text-[#FAF7F1] border border-[#C9A96E]/35 shadow-[0_10px_28px_rgba(27,20,16,0.28)] hover:bg-[#253228] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E]"
       >
-        <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+        <MessageCircle className="w-5 h-5 shrink-0 text-[#C9A96E]" aria-hidden="true" />
         <span className="text-sm font-medium whitespace-nowrap">
           WhatsApp{orderCount > 0 ? ` (${orderCount})` : ''}
         </span>

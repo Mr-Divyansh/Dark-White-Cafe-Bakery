@@ -8,6 +8,8 @@ import {
   formatMenuPrice,
   type MenuItemConfig,
 } from '../config/menu';
+import { useParallax } from '../hooks/useParallax';
+import { ProgressiveImage } from './ProgressiveImage';
 
 interface HeroSectionProps {
   onOrderNow: () => void;
@@ -17,72 +19,86 @@ interface HeroSectionProps {
 export function HeroSection({ onOrderNow, onAddItem }: HeroSectionProps) {
   const featuredItems = HERO_FEATURED_IDS.map((id) =>
     MENU_ITEMS.find((item) => item.id === id),
-  ).filter((item): item is MenuItemConfig => Boolean(item && item.image));
+  ).filter((item): item is MenuItemConfig => Boolean(item));
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [bgError, setBgError] = useState(false);
+  const parallaxY = useParallax(0.16, 64);
 
   const activeItem = featuredItems[activeIndex] ?? featuredItems[0];
 
   return (
     <section
       id="top"
-      className="relative bg-[#14110F] text-[#F5EFE6] overflow-hidden"
+      className="relative bg-[#1B1410] text-[#FAF7F1] overflow-hidden"
     >
-      {/* Atmospheric background photo with measured dark contrast scrim */}
-      <div className="absolute inset-0">
-        {!bgError && (
-          <img
-            src={HERO_MEDIA.background}
-            alt={HERO_MEDIA.backgroundAlt}
-            referrerPolicy="no-referrer"
-            onError={() => setBgError(true)}
-            className="w-full h-full object-cover opacity-35"
-          />
-        )}
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#14110F]/95 via-[#14110F]/82 to-[#14110F]/72"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-[#14110F]/40"
-          aria-hidden="true"
+      {/* Subtle passive parallax background photo */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 scale-105 will-change-transform"
+        style={{ transform: `translate3d(0, ${parallaxY}px, 0) scale(1.06)` }}
+      >
+        <img
+          src={HERO_MEDIA.background}
+          alt={HERO_MEDIA.backgroundAlt}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover opacity-38"
         />
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-6 pt-12 pb-20 lg:pt-16 lg:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Hero Copy */}
+      {/* Measured espresso scrim for crisp WCAG AA contrast */}
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-[#1B1410]/95 via-[#1B1410]/82 to-[#1B1410]/68"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-[#1B1410] via-transparent to-[#1B1410]/45"
+        aria-hidden="true"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+          {/* Left copy with staggered entrance animations */}
           <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#E6DAC8]">
-              <span className="inline-flex items-center gap-1.5 font-medium text-white">
-                <Star className="w-3.5 h-3.5 fill-[#D4A36A] text-[#D4A36A]" aria-hidden="true" />
+            <div
+              className="animate-hero-entrance flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#E5D9C5]"
+              style={{ animationDelay: '60ms' }}
+            >
+              <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+                <Star className="w-3.5 h-3.5 fill-[#C9A96E] text-[#C9A96E]" aria-hidden="true" />
                 <span className="tabular-nums">{BUSINESS.rating}/5</span>
               </span>
-              <span aria-hidden="true" className="text-white/40">
-                |
-              </span>
+              <span aria-hidden="true" className="text-white/35">|</span>
               <span className="tabular-nums">{BUSINESS.reviewCount}+ Google Reviews</span>
-              <span aria-hidden="true" className="text-white/40 hidden sm:inline">
-                ·
-              </span>
-              <span className="hidden sm:inline font-hindi text-[#D8CFC2]">
+              <span aria-hidden="true" className="hidden sm:inline text-white/35">·</span>
+              <span className="hidden sm:inline font-hindi text-[#D7CBB8]">
                 {BUSINESS.hindiName}
               </span>
             </div>
 
-            <h1 className="mt-5 font-display text-[clamp(2.65rem,5.2vw,4.5rem)] font-semibold leading-[1.04] tracking-tight text-white text-balance">
+            <h1
+              className="animate-hero-entrance mt-5 font-display text-[clamp(2.3rem,5.4vw,4.5rem)] font-semibold leading-[1.06] tracking-tight text-white text-balance"
+              style={{ animationDelay: '140ms' }}
+            >
               {BUSINESS.tagline}
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-[#E6DAC8] leading-relaxed max-w-xl">
+            <p
+              className="animate-hero-entrance mt-5 text-sm sm:text-lg text-[#E5D9C5] leading-relaxed max-w-xl"
+              style={{ animationDelay: '220ms' }}
+            >
               {BUSINESS.subheadline}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div
+              className="animate-hero-entrance mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3"
+              style={{ animationDelay: '300ms' }}
+            >
               <a
                 href="#menu"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-[#F5EFE6] text-[#14110F] hover:bg-white transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-6 min-h-[46px] text-sm font-semibold bg-[#FAF7F1] text-[#1B1410] hover:bg-[#C9A96E] transition-colors duration-200 whitespace-nowrap active:scale-[0.98]"
               >
                 <span>Explore Our Menu</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -90,68 +106,72 @@ export function HeroSection({ onOrderNow, onAddItem }: HeroSectionProps) {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium border border-white/30 text-[#F5EFE6] hover:bg-white/10 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium border border-[#C9A96E]/45 text-[#FAF7F1] hover:bg-white/10 transition-colors duration-200 whitespace-nowrap"
               >
-                <MapPin className="w-4 h-4" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[#C9A96E]" aria-hidden="true" />
                 <span>Find Our Cafe</span>
               </a>
 
               <button
                 type="button"
                 onClick={onOrderNow}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium bg-[#8C5A34] text-white hover:bg-[#9E683E] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-semibold bg-[#2F3E32] text-[#FAF7F1] border border-[#475D4B] hover:bg-[#3A4D3E] transition-colors duration-200 cursor-pointer whitespace-nowrap active:scale-[0.98]"
               >
                 <span>Order Now</span>
               </button>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#CFC4B4]">
+            <div
+              className="animate-hero-entrance mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#CFC2AE]"
+              style={{ animationDelay: '380ms' }}
+            >
               <span>
                 Open daily <span className="text-white tabular-nums">{BUSINESS.openingHours}</span>
               </span>
-              <span aria-hidden="true" className="hidden sm:inline text-white/30">
-                ·
-              </span>
+              <span aria-hidden="true" className="hidden sm:inline text-white/25">·</span>
               <span className="tabular-nums">{BUSINESS.averageBudget}</span>
-              <span aria-hidden="true" className="hidden sm:inline text-white/30">
-                ·
-              </span>
+              <span aria-hidden="true" className="hidden sm:inline text-white/25">·</span>
               <span>{BUSINESS.serviceOptions.join(' · ')}</span>
             </div>
           </div>
 
-          {/* Right Interactive Signature Switcher (inspired by Glacé reference video) */}
+          {/* Right interactive featured-dish switcher */}
           {activeItem && (
-            <div className="lg:col-span-5 flex flex-col gap-4">
+            <div
+              className="animate-hero-entrance lg:col-span-5 flex flex-col gap-3.5"
+              style={{ animationDelay: '260ms' }}
+            >
               <div
                 key={activeItem.id}
-                className="animate-hero-swap bg-[#1F1A16]/90 border border-white/12 overflow-hidden"
+                className="animate-hero-swap bg-[#241B15]/92 border border-[#B5935B]/25 overflow-hidden shadow-[0_24px_56px_rgba(0,0,0,0.38)]"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#14110F]">
-                  <img
+                <div className="relative">
+                  <ProgressiveImage
                     src={activeItem.image}
                     alt={activeItem.imageAlt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    eager
+                    aspectClassName="aspect-[4/3] w-full"
+                    fallbackLabel={activeItem.name}
+                    fallbackTone="dark"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#14110F]/80 via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#1B1410]/85 via-transparent to-transparent pointer-events-none"
                     aria-hidden="true"
                   />
-                  <p className="absolute bottom-3 left-4 right-4 text-xs text-[#E6DAC8] tracking-wide">
-                    Popular highlight · {activeItem.categoryLabel}
+                  <p className="absolute bottom-3 left-4 right-4 text-xs text-[#E5D9C5] tracking-wide">
+                    Signature pick · {activeItem.categoryLabel}
                   </p>
                 </div>
 
                 <div className="p-5 flex items-end justify-between gap-4">
                   <div className="min-w-0">
-                    <h2 className="font-display text-2xl font-semibold text-white leading-snug truncate">
+                    <h2 className="font-display text-xl sm:text-2xl font-semibold text-white leading-snug truncate">
                       {activeItem.name}
                     </h2>
-                    <p className="mt-1 text-xs text-[#CFC4B4] line-clamp-2">
+                    <p className="mt-1 text-xs text-[#CFC2AE] line-clamp-2">
                       {activeItem.shortNote}
                     </p>
-                    <p className="mt-2.5 text-xs font-medium text-[#E6DAC8]">
+                    <p className="mt-2.5 text-xs font-medium text-[#C9A96E]">
                       {formatMenuPrice(activeItem.price)}
                     </p>
                   </div>
@@ -160,7 +180,7 @@ export function HeroSection({ onOrderNow, onAddItem }: HeroSectionProps) {
                     type="button"
                     onClick={() => onAddItem(activeItem)}
                     aria-label={`Add ${activeItem.name} to WhatsApp order`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[#F5EFE6] text-[#14110F] hover:bg-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-4 min-h-[40px] text-xs font-semibold bg-[#FAF7F1] text-[#1B1410] hover:bg-[#C9A96E] transition-colors cursor-pointer whitespace-nowrap shrink-0 active:scale-[0.96]"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Add</span>
@@ -168,11 +188,10 @@ export function HeroSection({ onOrderNow, onAddItem }: HeroSectionProps) {
                 </div>
               </div>
 
-              {/* Thumbnail selector strip */}
               <div
                 className="grid grid-cols-5 gap-2"
                 role="tablist"
-                aria-label="Preview popular café items"
+                aria-label="Preview signature café dishes"
               >
                 {featuredItems.map((item, index) => {
                   const isActive = index === activeIndex;
@@ -184,15 +203,17 @@ export function HeroSection({ onOrderNow, onAddItem }: HeroSectionProps) {
                       aria-selected={isActive}
                       aria-label={`Preview ${item.name}`}
                       onClick={() => setActiveIndex(index)}
-                      className={`group relative aspect-square overflow-hidden border transition-all cursor-pointer ${
+                      className={`relative aspect-square overflow-hidden border transition-all duration-200 cursor-pointer ${
                         isActive
-                          ? 'border-[#F5EFE6] scale-[1.03]'
-                          : 'border-white/15 opacity-65 hover:opacity-100'
+                          ? 'border-[#C9A96E] scale-[1.03] opacity-100'
+                          : 'border-white/15 opacity-60 hover:opacity-100'
                       }`}
                     >
                       <img
                         src={item.image}
                         alt={item.name}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                       />
@@ -205,16 +226,16 @@ export function HeroSection({ onOrderNow, onAddItem }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Subtle architectural wave divider echoing the cream-espresso flow */}
+      {/* Organic curved seam into warm ivory canvas */}
       <svg
-        viewBox="0 0 1440 56"
+        viewBox="0 0 1440 52"
         preserveAspectRatio="none"
-        className="relative block w-full h-8 sm:h-12 text-[#F5EFE6]"
+        className="relative block w-full h-7 sm:h-11 text-[#FAF7F1]"
         aria-hidden="true"
       >
         <path
           fill="currentColor"
-          d="M0,28 C280,58 580,0 920,28 C1180,50 1340,36 1440,18 L1440,56 L0,56 Z"
+          d="M0,26 C300,56 620,2 960,28 C1200,46 1360,32 1440,16 L1440,52 L0,52 Z"
         />
       </svg>
     </section>
